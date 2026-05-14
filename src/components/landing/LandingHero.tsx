@@ -96,85 +96,35 @@ function DashboardMockupMini() {
   );
 }
 
+import { AnimatedHero } from "@/components/ui/animated-hero";
+
 export default function LandingHero() {
   return (
-    <section className="landing-grid-bg min-h-screen flex items-center pt-16 relative overflow-hidden">
-      {/* Radar rings */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <div style={{ position: "relative", width: 320, height: 320, opacity: 0.7 }}>
-          <div className="landing-ring" />
-          <div className="landing-ring" />
-          <div className="landing-ring" />
-        </div>
-      </div>
+    <div className="pt-16">
+      {/* Animated hero com palavra rotativa */}
+      <AnimatedHero />
 
-      {/* Ambient orbs */}
-      <div className="landing-orb1 absolute pointer-events-none" style={{ top: "15%", right: "5%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle,rgba(59,130,246,.07) 0%,transparent 70%)" }} />
-      <div className="landing-orb2 absolute pointer-events-none" style={{ bottom: "10%", left: "-5%", width: 380, height: 380, borderRadius: "50%", background: "radial-gradient(circle,rgba(16,185,129,.06) 0%,transparent 70%)" }} />
+      {/* Dashboard preview com perspectiva */}
+      <div className="relative pb-24 overflow-hidden" style={{ background: "#060b18" }}>
+        <div className="max-w-5xl mx-auto px-5 lg:px-8">
+          <p
+            className="text-center text-xs uppercase tracking-widest mb-8"
+            style={{ color: "#334155", fontFamily: "Syne, sans-serif" }}
+          >
+            Interface real do sistema
+          </p>
 
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-0 relative z-10 w-full">
-        <div className="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center">
-
-          {/* Left */}
-          <div>
-            <div className="landing-anim-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full badge-blue text-xs font-semibold mb-7" style={{ fontFamily: "Syne, sans-serif" }}>
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              PLATAFORMA DE INTELIGÊNCIA ELEITORAL
-            </div>
-
-            <h1
-              className="text-white mb-5 landing-anim-1"
-              style={{ fontFamily: "Bebas Neue, cursive", fontSize: "clamp(3.8rem,9.5vw,8.5rem)", lineHeight: 0.92 }}
-            >
-              VENÇA A<br />
-              <span className="landing-grad-text">ELEIÇÃO</span><br />
-              COM DADOS
-            </h1>
-
-            <p className="text-slate-400 text-lg max-w-lg mb-9 leading-relaxed landing-anim-2">
-              Gerencie eleitores, apoiadores, demandas e gastos em uma plataforma de inteligência eleitoral completa. Tome decisões baseadas em dados e maximize cada voto.
-            </p>
-
-            <div className="flex flex-wrap gap-4 mb-12 landing-anim-3">
-              <a href="#" className="landing-btn-primary px-7 py-3.5 rounded-xl font-semibold text-base inline-flex items-center gap-2" style={{ fontFamily: "Syne, sans-serif" }}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
-                Começar Agora
-              </a>
-              <a href="#demo" className="landing-btn-ghost px-7 py-3.5 rounded-xl font-semibold text-base inline-flex items-center gap-2" style={{ fontFamily: "Syne, sans-serif" }}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg>
-                Ver Demo
-              </a>
-            </div>
-
-            {/* Social proof */}
-            <div className="flex items-center gap-4 landing-anim-4">
-              <div className="flex -space-x-2.5">
-                {[
-                  { initials: "MR", color: "bg-blue-500" },
-                  { initials: "PS", color: "bg-emerald-500" },
-                  { initials: "JA", color: "bg-amber-500" },
-                  { initials: "LC", color: "bg-purple-500" },
-                ].map((a) => (
-                  <div key={a.initials} className={`w-9 h-9 rounded-full border-2 border-[#060b18] ${a.color} flex items-center justify-center text-white text-xs font-bold`}>
-                    {a.initials}
-                  </div>
-                ))}
-              </div>
-              <p className="text-sm text-slate-400">
-                <span className="text-white font-semibold">500+</span> campanhas ativas hoje
-              </p>
-            </div>
+          <div style={{ transform: "perspective(1200px) rotateX(6deg)", transformOrigin: "top center" }}>
+            <DashboardMockupMini />
           </div>
 
-          {/* Right: mockup */}
-          <div className="landing-anim-dash">
-            <div style={{ transform: "perspective(1100px) rotateY(-7deg) rotateX(4deg)" }}>
-              <DashboardMockupMini />
-            </div>
-            <div style={{ marginTop: -30, height: 60, background: "linear-gradient(to top,rgba(59,130,246,.12),transparent)", filter: "blur(24px)" }} />
-          </div>
+          {/* Fade bottom */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
+            style={{ background: "linear-gradient(to top, #060b18 0%, transparent 100%)" }}
+          />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
