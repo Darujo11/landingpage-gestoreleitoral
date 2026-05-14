@@ -1,0 +1,217 @@
+/* ── Grid & Dots ── */
+.landing-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(59,130,246,0.13) 0%, transparent 65%),
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+.landing-dots-bg {
+  background-image: radial-gradient(rgba(59,130,246,0.18) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Gradient text ── */
+.landing-grad-text {
+  background: linear-gradient(130deg, #60a5fa 0%, #22d3ee 50%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.landing-grad-amber {
+  background: linear-gradient(130deg, #f59e0b 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Radar rings ── */
+@keyframes landing-radar {
+  0%   { transform: scale(0.4); opacity: 0.7; }
+  100% { transform: scale(4.5); opacity: 0; }
+}
+.landing-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  animation: landing-radar 3.6s ease-out infinite;
+}
+.landing-ring:nth-child(2) { animation-delay: 1.2s; }
+.landing-ring:nth-child(3) { animation-delay: 2.4s; }
+
+/* ── Floating orbs ── */
+@keyframes landing-float1 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%       { transform: translateY(-30px) translateX(15px); }
+}
+@keyframes landing-float2 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%       { transform: translateY(20px) translateX(-20px); }
+}
+.landing-orb1 { animation: landing-float1 8s ease-in-out infinite; }
+.landing-orb2 { animation: landing-float2 11s ease-in-out infinite; }
+
+/* ── Buttons ── */
+.landing-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: 1px solid rgba(99, 153, 255, 0.3);
+  color: #fff;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.landing-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transition: left 0.5s;
+}
+.landing-btn-primary:hover::before { left: 100%; }
+.landing-btn-primary:hover {
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.5);
+  transform: translateY(-2px);
+}
+.landing-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.landing-btn-ghost:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.08);
+  color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+/* ── Glass cards ── */
+.landing-glass {
+  background: rgba(13, 21, 38, 0.82);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+  backdrop-filter: blur(12px);
+  transition: all 0.35s;
+}
+.landing-glass:hover {
+  border-color: rgba(59, 130, 246, 0.32);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.13);
+}
+
+/* ── Nav ── */
+.landing-nav {
+  background: rgba(6, 11, 24, 0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Reveal animation ── */
+.landing-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.landing-reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.landing-delay-1 { transition-delay: 0.1s; }
+.landing-delay-2 { transition-delay: 0.2s; }
+.landing-delay-3 { transition-delay: 0.3s; }
+.landing-delay-4 { transition-delay: 0.4s; }
+.landing-delay-5 { transition-delay: 0.5s; }
+
+/* ── Hero animations ── */
+@keyframes landing-fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes landing-fadeScale {
+  from { opacity: 0; transform: scale(0.93) translateY(18px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.landing-anim-0 { animation: landing-fadeUp 0.8s ease both; }
+.landing-anim-1 { animation: landing-fadeUp 0.8s ease 0.12s both; }
+.landing-anim-2 { animation: landing-fadeUp 0.8s ease 0.24s both; }
+.landing-anim-3 { animation: landing-fadeUp 0.8s ease 0.36s both; }
+.landing-anim-4 { animation: landing-fadeUp 0.8s ease 0.48s both; }
+.landing-anim-dash { animation: landing-fadeScale 1.1s ease 0.2s both; }
+
+/* ── Dashboard mockup ── */
+.landing-dash {
+  background: #0a1220;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.65), 0 0 60px rgba(59,130,246,0.1);
+}
+.landing-titlebar {
+  background: #071020;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+}
+.landing-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.landing-kpi {
+  background: #0f1a2e;
+  border: 1px solid rgba(59, 130, 246, 0.14);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.landing-sidebar-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.landing-sidebar-item.active {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+/* ── Badges ── */
+.badge-blue { background: rgba(59,130,246,0.14); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+.badge-green { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+.badge-red { background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.badge-amber { background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+
+/* ── Pricing popular ── */
+.landing-popular {
+  background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(10,18,32,0.97));
+  border: 1px solid rgba(59, 130, 246, 0.38) !important;
+  box-shadow: 0 0 60px rgba(59,130,246,0.12), 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* ── FAQ ── */
+.landing-faq-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.landing-faq-body.open { max-height: 240px; }
+.landing-chevron { transition: transform 0.3s ease; }
+.landing-chevron.rotated { transform: rotate(180deg); }
+
+/* ── Scrollbar ── */
+.landing-page ::-webkit-scrollbar { width: 5px; }
+.landing-page ::-webkit-scrollbar-track { background: #060b18; }
+.landing-page ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 3px; }
+
+/* ── Feature icon wrapper ── */
+.landing-ficon {
+  width: 46px; height: 46px;
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
